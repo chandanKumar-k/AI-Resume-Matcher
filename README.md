@@ -2,11 +2,19 @@
 
 Compare a resume with a job description, check the evidence behind each match, and ask a local coach what to improve. The interface runs in your browser and the Python server listens on your computer.
 
-![Backend Engineer example showing a Postgres match, 80% job coverage and seven skills in context](./example.svg)
+## Theme preview
+
+Matchlens starts in light mode. Select **Dark mode** in the header to switch. On small screens, use the moon or sun icon. Your browser remembers your choice when cookies are enabled. Switching themes keeps your report and chat open.
+
+### Light mode
+
+![Light mode preview of the Backend Engineer report with 80% coverage and the moon button in the header](./theme-light.svg)
 
 ## From a match to a learning plan
 
 In the fictional Backend Engineer example, Matchlens recognizes **Postgres** as **PostgreSQL** and shows the sentence behind the match. Seven required skills and two preferred skills earn 16 of 20 points.
+
+![Backend Engineer example showing a Postgres match, 80% job coverage and seven skills in context](./example.svg)
 
 Add **Linux, TypeScript, RabbitMQ** in Tracking, then ask **“What skills should I learn first?”** The coach prioritizes Kubernetes because the job requires it. Missing RabbitMQ on your personal list leaves the job score unchanged.
 
