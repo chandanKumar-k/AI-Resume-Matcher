@@ -54,7 +54,7 @@
       <div class="extra">
         <label for="extra">Additional skills to track <span>Optional</span></label>
         <input id="extra" type="text" maxlength="1400" placeholder="Comma-separated, e.g. Celery, Qdrant, RabbitMQ">
-        <small>New terms count as required. Existing skills keep their priority.</small>
+        <small>These terms appear in Tracking. They never change the job score.</small>
       </div>
       <div id="error" role="alert"></div>
       <div class="dialog-foot">
@@ -76,14 +76,36 @@
       <p>Each required skill earns two points. A preferred skill earns one. The percentage is earned points divided by the points available, rounded to the nearest whole number.</p>
       <div id="math" class="math"></div>
       <h3>Evidence labels</h3>
-      <p><b>In context</b> means an action word and a skill appear together in a line of at least four words. <b>Listed</b> means we saw the term alone or without that context. Both earn the same points. <b>Missing</b> means we found no affirmative mention.</p>
+      <p><b>In context</b> means a skill appears in an action line or in a project stack beside an action. Check the link before relying on it. <b>Listed</b> means we saw the term alone or without that context. Both earn the same points. <b>Missing</b> means we found no affirmative mention.</p>
       <h3>Matching job lines</h3>
-      <p>A local TF-IDF model compares words, phrases and short sequences of characters. It favors lines with skills in common. A suggested line may cover only part of the requirement.</p>
+      <p>Related clues are suggestions to verify and earn no points. A local TF-IDF model compares words, phrases and short sequences of characters. It favors lines with skills in common. A suggested line may cover only part of the requirement.</p>
+      <h3>Review, compare and chat</h3>
+      <p>Review highlights text structure, length and evidence of impact. Replace brackets in drafts with real facts. Compare keeps two versions for the same job in this tab.</p>
+      <p>Ask Matchlens uses the active analysis and recent messages. Guided mode uses local rules and text retrieval. For open-ended replies and semantic search, run <b>setup-ai.bat</b> once and reopen the app. With Ollama installed, MiniLM helps rank excerpts and Qwen can stream answers on this computer. Exact totals always come from the scoring engine.</p>
+      <p>The model can make mistakes. Review its answers and keep private information out of chat. Clearing the session removes this tab’s analysis and conversation.</p>
       <h3>What to double-check</h3>
       <p>Review each excerpt. Unmarked skills default to required. Headings, alternatives and negations can be misread. Add overlooked terms using Edit inputs. Matchlens cannot verify work history or predict an employer’s decision.</p>
       <p>Files are processed in memory by a Python server on your computer. The app has no hosted services or telemetry. Resetting clears the current session. Exported reports stay in your downloads.</p>
     </div>
   </dialog>
+  <button id="launchChat" data-do="chat" aria-controls="coachPane" aria-expanded="false"><i data-icon="chat"></i> Ask Matchlens</button>
+  <section id="coachPane" aria-label="Matchlens chat" hidden>
+    <div class="coachHead">
+      <img src="/assets/mark.svg" alt="" width="34" height="34">
+      <div><strong>Ask Matchlens</strong><small id="chatStatus"></small></div>
+      <button class="icon" data-do="resetChat" title="Clear conversation" aria-label="Clear conversation"><i data-icon="trash"></i></button>
+      <button class="icon" data-do="hideChat" aria-label="Close chat"><i data-icon="close"></i></button>
+    </div>
+    <div class="session"><span id="chatTitle"></span><button class="link" data-do="help">How it works</button></div>
+    <div id="chatLog" role="log" aria-label="Conversation" aria-live="polite"></div>
+    <div id="ideas"></div>
+    <form id="chatForm" autocomplete="off">
+      <textarea id="question" rows="2" maxlength="1200" aria-label="Your question" placeholder="Ask about this job or your resume…"></textarea>
+      <button class="primary" type="submit" id="sendChat" aria-label="Send message"><i data-icon="send"></i></button>
+      <button class="secondary" type="button" data-do="stop" id="stopChat" hidden>Stop</button>
+    </form>
+    <div class="privacy">Private to this session · Check suggestions before using them</div>
+  </section>
   <div id="notice" class="notice" role="status" hidden></div>
 </body>
 </html>

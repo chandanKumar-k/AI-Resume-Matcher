@@ -1,6 +1,8 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const paths = {
+  chat: "M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4ZM8 9h8M8 13h5",
+  send: "M21 3 3 10l7 3 3 8zM10 13 21 3",
   shield: "M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8.5 12l2.3 2.3L16 9",
   lock: "M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3",
   help: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 0 1 6 0c0 2-3 2.2-3 4.5M12 17h.01",
@@ -49,7 +51,7 @@ async function request(url, options) {
 async function match(input) {
   const report = await request("/api/analyze", {
     method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
-      resume:input.resume, job:input.job, extra:input.extra
+      resume:input.resume, job:input.job, extra:input.extra, title:input.title, local_ai:!!available.embed
     })
   });
   return {...input, ...report};
@@ -60,6 +62,7 @@ function label(kind) {
   return `<span class="badge ${kind}">${icon(symbol)}${names[kind]}</span>`;
 }
 function excerpt(s) {
+  if (s.hint && !s.evidence) return `<span class="clue">Related evidence · verify</span>`;
   if (!s.evidence) return `<span class="muted">No mention found</span>`;
   const i=s.evidence.indexOf(s.term);
   return i<0 ? esc(s.evidence) : esc(s.evidence.slice(0,i)) + "<mark>" + esc(s.term) +
@@ -91,7 +94,7 @@ function summary(c) {
         <circle cx="60" cy="60" r="52" stroke="#6be3cd" pathLength="100" stroke-dasharray="${c.score || 0} 100" stroke-linecap="round" opacity="${c.score?1:0}"/>
       </svg><b>${score(c)}</b></div>
       <div class="score-text"><h2>Skill coverage</h2>
-        <p>${c.possible?`${c.skills.length-c.totals.missing} of ${c.skills.length} skills found`:"No tracked skills found"}</p>
+        <p>${c.possible?`${c.skills.length-c.totals.missing} of ${c.skills.length} skills found`:"No job skills identified"}</p>
         <button data-do="help">How it’s scored ${icon("right")}</button>
       </div>
     </section>${meter("required")}${meter("preferred")}
@@ -122,7 +125,7 @@ function priorities(c) {
       </div>`;
     }
   }
-  if(!steps) steps=`<div class="step"><strong>${c.possible?"Check the details":"Review the job lines"}</strong><p>${c.possible?"All tracked skills have context. Review the job lines for experience, seniority and other constraints.":"No tracked skills detected. Add custom terms via Edit inputs or check the job lines."}</p></div>`;
+  if(!steps) steps=`<div class="step"><strong>${c.possible?"Check the details":"Review the job lines"}</strong><p>${c.possible?"All tracked skills have context. Review the job lines for experience, seniority and other constraints.":"No job skills detected. Add custom terms via Edit inputs or check the job lines."}</p></div>`;
   return `<aside><div class="panel action-card"><h2>${icon("bulb")} Next steps</h2>${steps}</div>
     <div class="compare-box"><h3>${icon("compare")} Compare a revision</h3><p>See what changed against the same job without losing this report.</p>
     <button class="secondary" data-do="revise">Add another draft ${icon("right")}</button></div>
@@ -137,16 +140,18 @@ function skillRows(c) {
       <summary><span class="skill-title">${esc(s.skill)}<small>${priority(s)}${s.custom?" · Custom":""}</small></span>
       ${label(s.status)}<span class="proof">${excerpt(s)}</span>${icon("down")}</summary>
       <div class="detail"><h4>${s.custom?"Custom skill":"Job description"}</h4><p>${esc(s.job)}</p>
-      ${s.evidence?`<h4>Resume excerpt</h4><p>${excerpt(s)}</p>`:""}
-      <h4>Review</h4><p>${guidance(s)}</p></div>
+      ${s.evidence?`<h4>${esc(s.source)}</h4><p>${excerpt(s)}</p>`:""}
+      ${s.hint?`<h4>Possible link · verify before using</h4><p>${esc(s.hint.text)}</p><p>${esc(s.hint.why)}</p>`:""}
+      <h4>Review</h4><p>${guidance(s)}</p>
+      <button class="link askSkill" data-do="askSkill" data-index="${c.skills.indexOf(s)}">Ask about ${esc(s.skill)} ${icon("right")}</button></div>
     </details>`).join("");
 }
 
 function requirementRows(c) {
-  return `<div class="intro">Each job line is paired with a relevant resume excerpt. Similarity measures wording overlap. Check whether the example actually meets the requirement.</div>
+  return `<div class="intro">${c.model?"MiniLM compares meaning and TF-IDF compares wording.":"TF-IDF compares wording. Enable MiniLM using setup-ai.bat for semantic ranking."} These percentages help select excerpts and never affect coverage. Check whether the example actually meets the requirement.</div>
     ${c.requirements.map(r=>`<article class="requirement">
       <div class="meta"><span>${priority(r)}</span>
-        <span>${r.evidence?`Similarity ${r.similarity}%${r.total?` · ${r.covered}/${r.total} skills on this line`:""}`:"No clear excerpt"}</span>
+        <span>${r.evidence?`Wording ${r.similarity}%${r.semantic!=null?` · Meaning ${r.semantic}%`:""}${r.total?` · ${r.covered}/${r.total} skills on this line`:""}`:"No clear excerpt"}</span>
       </div>
       <b>${esc(r.job)}</b>
       ${r.evidence?`<blockquote>${esc(r.evidence)}</blockquote>`:'<p class="muted">Review this requirement manually.</p>'}
@@ -161,6 +166,7 @@ function compare(c,old) {
     <div>Previous <b>${score(old)}</b></div>${icon("right")}<div>Current <b>${score(c)}</b></div>
     <strong>${delta===""?"No score":delta===0?"No score change":(delta>0?"+":"")+delta+" pts"}</strong></div>
     <p>${rows.length} skill rows changed. Only the latest two drafts are kept in this tab.</p>
+    <div class="drafts">${[old,c].map((d,i)=>`<details><summary>${i?"Current":"Previous"} · ${d.review.words} words<br>${d.totals.supported} in context · ${d.review.quantified} with numbers</summary><div>${esc(d.resume)}</div></details>`).join("")}</div>
     <button data-do="swap" class="secondary">${icon("compare")} Swap drafts</button></div>
     ${rows.map(({s,was})=>`<article class="requirement">
     <h3>${esc(s.skill)}</h3><p>Before · ${label(was.status)}</p><blockquote>${excerpt(was)}</blockquote>
@@ -169,12 +175,12 @@ function compare(c,old) {
 
 function renderPanel() {
   const c=current;
-  $("report").innerHTML=`<nav aria-label="Analysis views">${[["skills","layers","Skills"],["lines","list","Job lines"],["compare","compare","Compare"]].map(([id,ico,name])=>
+  $("report").innerHTML=`<nav aria-label="Analysis views">${[["skills","layers","Skills"],["lines","list","Job lines"],["review","edit","Review"],["tracking","target","Tracking ("+c.tracking.length+")"],["compare","compare","Compare"]].map(([id,ico,name])=>
     `<button data-do="tab" data-tab="${id}" aria-pressed="${tab===id}">${icon(ico)}${name}</button>`).join("")}</nav>`+
     (tab==="skills"?`<div class="filters">${Object.entries(names).map(([id,text])=>
        `<button data-do="filter" data-filter="${id}" aria-pressed="${filter===id}">${text} <span>${id==="all"?c.skills.length:c.totals[id]}</span></button>`).join("")}
        <label class="search">${icon("search")}<input id="search" type="search" placeholder="Find skill" aria-label="Find skill" value="${esc(search)}"></label></div>
-      <div id="rows">${skillRows(c)}</div>`:tab==="lines"?requirementRows(c):compare(c,previous));
+      <div id="rows">${skillRows(c)}</div>`:tab==="lines"?requirementRows(c):tab==="review"?reviewRows(c):tab==="tracking"?trackingRows(c):compare(c,previous));
 }
 
 function render() {
@@ -182,17 +188,18 @@ function render() {
   document.title=(c.title||"Resume report")+" · Matchlens";
   $("main").innerHTML=`<div class="report-head">
     <div><div class="titleline"><h1>${esc(c.title||"Resume report")}</h1>${c.sample?'<span class="example">Example</span>':""}</div>
-      <div class="file">${icon("file")} ${esc(c.filename||"Pasted resume")} <span>·</span> ${c.skills.length} tracked skills</div>
+      <div class="file">${icon("file")} ${esc(c.filename||"Pasted resume")} <span>·</span> ${c.skills.length} job skills <span>·</span> ${c.model?"MiniLM + TF-IDF":"TF-IDF"}</div>
     </div>
     <div class="tools">
       <button class="secondary" data-do="edit">${icon("edit")} Edit inputs</button>
-      <button class="secondary" data-do="export">${icon("download")} Export report</button>
+      <button class="secondary" data-do="export" title="Download text report">${icon("file")} TXT</button>
+      <button class="primary" data-do="pdf">${icon("download")} Export PDF</button>
     </div></div>
     ${summary(c)}<div class="layout"><section class="panel" id="report"></section>${priorities(c)}</div>`;
   renderPanel();
 }
 
-function resetView(next="skills") { tab=next;filter="all";search="";render(); }
+function resetView(next="skills") { tab=next;filter="all";search="";render();resetChat(); }
 function counts() {
   for(const key of ["cv","job"]) $(key+"Count").textContent=$(key).value.length.toLocaleString()+" / 40,000";
 }
@@ -260,7 +267,7 @@ $("inputs").onsubmit=async e=>{
   loading(true); $("error").textContent="";
   const next={resume:$("cv").value.trim(),job:$("job").value.trim(),title:$("role").value.trim(),
     filename:uploadName,extra:$("extra").value.split(",").map(s=>s.trim()).filter(Boolean)};
-  next.sample=next.resume===demo?.resume && next.job===demo?.job && !next.extra.length;
+  next.sample=next.resume===demo?.resume;
   try{
     const result=await match(next);
     if(id!==generation)return;
@@ -284,11 +291,14 @@ function exportReport() {
     "An excerpt is a review aid. It cannot verify qualifications or predict hiring.",
     "", "SKILL EVIDENCE", ...c.skills.flatMap(s=>[
       "", s.skill+"  |  "+priority(s)+"  |  "+names[s.status],
-      "Job: "+s.job, "Resume: "+(s.evidence||"No mention found")
+      "Job: "+s.job, "Resume: "+(s.evidence||"No mention found"), ...(s.hint?["Verify: "+s.hint.text+" "+s.hint.why]:[])
     ]), "", "REQUIREMENT REVIEW", ...c.requirements.flatMap(r=>[
       "",r.job, r.evidence? r.evidence+" (text similarity "+r.similarity+"%)":"Review manually."
     ])
   ];
+  data.push("", "EXTRA TERMS (excluded from coverage)",...c.tracking.map(s=>s.skill+"  |  "+names[s.status]+"  |  "+s.evidence),
+    "", "READABILITY", ...c.review.checks.map(x=>x.title+" · "+x.detail),
+    "", "DRAFT IDEAS · Replace all brackets with verified details", ...c.review.edits.flatMap(x=>[x.original,x.draft,""]));
   if(previous){
     data.push("", "DRAFT COMPARISON", "Previous "+score(previous)+" / Current "+score(c));
     c.skills.forEach((s,i)=>{
@@ -323,13 +333,22 @@ document.addEventListener("click",e=>{
     case "tab": tab=el.dataset.tab;renderPanel();break;
     case "filter": tab="skills";search="";filter=el.dataset.filter;renderPanel();break;
     case "locate": {
+      closeChat();
       tab="skills";search="";filter="all";renderPanel();
       const row=$("row-"+el.dataset.index);row.open=true;row.scrollIntoView({block:"center"});break;
     }
+    case "pdf": savePdf(el);break;
+    case "chat": openChat();break;
+    case "hideChat": closeChat();break;
+    case "resetChat": resetChat();break;
+    case "stop": activeChat?.abort();break;
+    case "idea": ask(el.textContent); break;
+    case "askSkill": openChat();ask("How can I improve my evidence for "+current.skills[el.dataset.index].skill+"?");break;
+    case "copyDraft": copyDraft(current.review.edits[el.dataset.index].draft);break;
     case "export": exportReport();break;
     case "swap": [current,previous]=[previous,current];resetView("compare"); break;
     case "clear":
-      ++generation;current=null;previous=null;fill(null);
+      ++generation;current=null;previous=null;fill(null);resetChat();closeChat();
       document.title="Matchlens · Resume matcher";
       $("main").innerHTML=`<div class="panel empty"><h1>Ready for a new job?</h1><p>This session has been cleared.</p>
         <button class="primary" data-do="new">New analysis ${icon("right")}</button></div>`;
@@ -339,6 +358,7 @@ document.addEventListener("click",e=>{
 async function boot(){
   const id=generation;
   try{
+    available=await request("/api/models").catch(()=>({}));
     demo=await request("/assets/demo.json");
     const report=await match({...demo,sample:true});
     if(id===generation){current=report;resetView();}
@@ -347,4 +367,162 @@ async function boot(){
       <button class="primary" data-do="new">New analysis</button></div>`;
   }
 }
+
+
+function reviewRows(c){
+  const r=c.review;
+  return `<div class="intro"><h3>Resume review</h3><p>${r.words} words · ${r.bullets} bullet lines · ${r.quantified} lines with measurable details</p>
+    These checks use extracted text. Inspect columns, spacing and fonts in the original file.</div>
+    <div class="checkGrid">${r.checks.map(x=>`<div class="reviewItem">
+      <div class="${x.ok?"ok":"attention"}">${icon(x.ok?"check":"edit")} ${esc(x.title)}</div><p>${esc(x.detail)}</p></div>`).join("")}</div>
+    <div class="intro"><h3>Improve your bullets</h3><p>Use these as starting points. Replace every bracket with a fact you can defend.</p>
+    <button class="link" data-do="revise">Try a revision ${icon("right")}</button></div>
+    ${r.edits.map((x,i)=>`<article class="requirement">
+      <div class="meta"><strong>${esc(x.reason)}</strong><button class="link" data-do="copyDraft" data-index="${i}">Copy draft</button></div>
+      <p>${esc(x.original)}</p><blockquote class="draft">${esc(x.draft)}</blockquote>
+    </article>`).join("") || '<p class="empty">No automatic edits for these lines. Ask Matchlens for a review.</p>'}`;
+}
+function trackingRows(c){
+  const rows=c.tracking;
+  return `<div class="intro"><h3>${rows.length ? rows.filter(x=>x.status!=="missing").length+" of "+rows.length+" extra terms found":"Track extra skills"}</h3>
+    <p>These terms are separate from the job score. Adding a term never changes the weight of a requirement.</p>
+    <button class="link" data-do="edit">Edit tracking list ${icon("right")}</button></div>
+    ${rows.map(s=>`<article class="requirement"><div class="trackHead"><b>${esc(s.skill)}</b>${label(s.status)}</div>
+      ${s.evidence?`<blockquote>${excerpt(s)}</blockquote>`:""}</article>`).join("")}`;
+}
+async function copyDraft(text){
+  try{await navigator.clipboard.writeText(text);notify("Draft copied. Replace any brackets before using it.");}
+  catch{notify("Select the draft text and use Ctrl+C to copy.");}
+}
+function payload(){
+  return {input:current?{resume:current.resume,job:current.job,title:current.title,extra:current.extra,local_ai:!!current.model}:null,
+    previous:previous?.resume||""};
+}
+async function savePdf(el){
+  el.disabled=true;
+  const title=el.innerHTML, report=current;
+  el.textContent="Preparing…";
+  try{
+    const r=await fetch("/api/pdf",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});
+    if(!r.ok)throw new Error("Could not make the PDF. Try exporting TXT.");
+    const blob=await r.blob();
+    if(report!==current)return;
+    const link=document.createElement("a"),url=URL.createObjectURL(blob);
+    link.href=url;link.download="matchlens-report.pdf";document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    notify("PDF exported. Check the excerpts before sharing.");
+  }catch(e){notify(e.message);}
+  finally{el.disabled=false;el.innerHTML=title;}
+}
+
+let available={}, recent=[], activeChat=null;
+function chatBusy(on){
+  $("sendChat").hidden=on;
+  $("stopChat").hidden=!on;
+  $("ideas").hidden=on;
+  $("chatStatus").textContent=on?"Working on your question…":available.chat?"Local AI · "+available.chat:"Guided · on this computer";
+}
+function bubble(role,text){
+  const parent=document.createElement("div");
+  parent.className="turn "+role;
+  const body=document.createElement("div");
+  body.className="bubble";
+  body.textContent=text;
+  parent.append(body);$("chatLog").append(parent);
+  return {parent,body};
+}
+function scrollChat(){ $("chatLog").scrollTop=$("chatLog").scrollHeight; }
+function resetChat(){
+  activeChat?.abort();activeChat=null;recent=[];
+  $("chatLog").replaceChildren();$("question").value="";chatBusy(false);
+  $("chatTitle").textContent=current?(current.sample?"Example · ":"")+(current.title||"Your resume")+" · "+score(current):"No active report";
+  const greeting=current?.sample?"You’re viewing the sample report. Choose New analysis to review your own resume.":
+    current?"I’m looking at your current report. Ask me about a gap or an example from your resume.":"Start a new analysis to get personalized advice.";
+  bubble("assistant","Hello! What can I help you with?\n\n"+greeting);
+  const prompts=previous?["Compare my drafts","What skills should I learn?","Rewrite a bullet"]:
+    ["Where should I improve?","What skills should I learn?","Explain my score","Rewrite a bullet"];
+  $("ideas").innerHTML=prompts.map(p=>`<button data-do="idea">${esc(p)}</button>`).join("");
+}
+function openChat(){
+  $("coachPane").hidden=false;$("launchChat").hidden=true;
+  $("launchChat").setAttribute("aria-expanded","true");
+  $("question").focus();scrollChat();
+}
+function closeChat(){
+  const wasOpen=!$("coachPane").hidden;
+  $("coachPane").hidden=true;$("launchChat").hidden=false;
+  $("launchChat").setAttribute("aria-expanded","false");
+  if(wasOpen)$("launchChat").focus({preventScroll:true});
+}
+async function ask(raw){
+  const question=raw.trim();
+  if(!question || activeChat)return;
+  const requestID=new AbortController();
+  activeChat=requestID;
+  chatBusy(true);$("question").value="";
+  bubble("user",question);
+  const {parent,body}=bubble("assistant","Thinking…");body.className="bubble waiting";scrollChat();
+  let answer="",modeName="",refs=[],done=false;
+  try{
+    const response=await fetch("/api/chat",{
+      method:"POST",signal:requestID.signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({...payload(),question,history:recent,use_ai:!!available.chat})
+    });
+    if(!response.ok)throw Error((await response.json()).detail||"Please try again.");
+    const reader=response.body.getReader(),decoder=new TextDecoder();
+    let pending="";
+    while(true){
+      const next=await reader.read();
+      if(activeChat!==requestID)return;
+      pending+=decoder.decode(next.value,{stream:!next.done});
+      const lines=pending.split("\n"); pending=lines.pop();
+      for(const line of lines){
+        if(!line.trim())continue;
+        const part=JSON.parse(line);
+        if(part.mode){modeName=part.mode;refs=part.refs||[];}
+        if(part.replace)answer="";
+        if(part.delta){
+          answer+=part.delta;
+          const log=$("chatLog"),nearEnd=log.scrollHeight-log.clientHeight-log.scrollTop<95;
+          body.className="bubble";body.textContent=answer;
+          if(nearEnd)scrollChat();
+        }
+        if(part.done)done=true;
+      }
+      if(next.done)break;
+    }
+    if(!done||!answer)throw Error("The response was interrupted. Try again.");
+    const footer=document.createElement("div");
+    footer.className="turnInfo";
+    footer.textContent=modeName;
+    parent.append(footer);
+    for(const skill of refs){
+      const idx=current?.skills.findIndex(s=>s.skill===skill);
+      if(idx>=0){
+        const btn=document.createElement("button");
+        btn.textContent=skill+" ↗";btn.dataset.do="locate";btn.dataset.index=String(idx);
+        footer.append(btn);
+      }
+    }
+    recent=[...recent,{role:"user",content:question},{role:"assistant",content:answer.slice(0,4400)}].slice(-8);
+  }catch(e){
+    body.className="bubble";
+    body.textContent=e.name==="AbortError"?"Stopped.":e.message+" Check the VS Code terminal if the server is offline.";
+  }finally{
+    if(activeChat===requestID){
+      activeChat=null;chatBusy(false);
+      scrollChat();
+      if(!$("coachPane").hidden)$("question").focus({preventScroll:true});
+    }
+  }
+}
+$("chatForm").onsubmit=e=>{e.preventDefault();return ask($("question").value);};
+$("question").onkeydown=e=>{
+  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($("question").value);}
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("help").open&&!$("editor").open&&!$("coachPane").hidden)closeChat();
+});
+resetChat();
 boot();
+
