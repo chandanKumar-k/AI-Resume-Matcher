@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="552" viewBox="0 0 1120 552" role="img" aria-labelledby="title desc">
+<title id="title">Matchlens Studio • dark mode</title>
+<desc id="desc">Backend Engineer report showing 80% coverage. Use the Light mode button in the header to switch themes.</desc>
+<defs>
+ <linearGradient id="cover" x2="1" y2=".7"><stop stop-color="#132445"/><stop offset=".74" stop-color="#233b79"/><stop offset="1" stop-color="#3f5c9a"/></linearGradient>
+ <clipPath id="curve"><rect x="36" y="178" width="436" height="164" rx="16"/></clipPath>
+ <clipPath id="frame"><rect width="1120" height="552" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#frame)" font-family="Arial,Helvetica,sans-serif">
+<rect x="0" y="0" width="1120" height="552" rx="18" fill="#0c1220" stroke="none"/>
+<rect x="0" y="0" width="1120" height="72" rx="0" fill="#151f32" stroke="none"/>
+<rect x="0" y="71" width="1120" height="1" rx="0" fill="#2b3952" stroke="none"/>
+<g transform="translate(36 18) scale(.90)"><rect width="40" height="40" fill="#203266" rx="12"/>
+ <path d="M8 25V13a2 2 0 0 1 3.5-1.3L20 22l8.5-10.3A2 2 0 0 1 32 13v12" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+ <path d="m14.5 25 5.5 6 11-13" fill="none" stroke="#66e4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="44" text-anchor="start" fill="#ebf1ff" font-size="24" font-weight="700">Matchlens</text>
+<path d="M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8.5 12l2.3 2.3L16 9" transform="translate(450 27) scale(0.75)" stroke="#5dd8bc" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="476" y="41" text-anchor="start" fill="#5dd8bc" font-size="14" font-weight="400">Local processing</text>
+<rect x="604" y="25" width="1" height="22" rx="0" fill="#2b3952" stroke="none"/>
+<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 0 1 6 0c0 2-3 2.2-3 4.5M12 17h.01" transform="translate(628 27) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652" y="41" text-anchor="start" fill="#acbad2" font-size="14" font-weight="700">How it works</text>
+<rect x="770" y="17" width="132" height="38" rx="19" fill="#0c1220" stroke="#2b3952"/>
+<path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" transform="translate(783 27) scale(0.75)" stroke="#ffce80" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="809" y="41" text-anchor="start" fill="#ebf1ff" font-size="14" font-weight="700">Light mode</text>
+<rect x="922" y="16" width="162" height="40" rx="10" fill="#a8bdff" stroke="none"/>
+<path d="M12 5v14M5 12h14" transform="translate(937 26) scale(0.8333333333333334)" stroke="#0c1d42" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="968" y="41" text-anchor="start" fill="#0c1d42" font-size="15" font-weight="700">New analysis</text>
+<text x="36" y="120" text-anchor="start" fill="#ebf1ff" font-size="32" font-weight="700">Backend Engineer</text>
+<rect x="341" y="96" width="79" height="27" rx="6" fill="#23355a" stroke="#2b3952"/>
+<text x="380" y="114" text-anchor="middle" fill="#c3d2ff" font-size="13" font-weight="700">Example</text>
+<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h6" transform="translate(36 135) scale(0.6666666666666666)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="149" text-anchor="start" fill="#acbad2" font-size="15" font-weight="400">Aarav_Menon.txt   ·   12 job skills   ·   TF-IDF</text>
+<rect x="684" y="104" width="136" height="40" rx="9" fill="#1d2a42" stroke="#40516e"/>
+<path d="M14 5l5 5M4 20l5-1L21 7l-4-4L5 15Z" transform="translate(698 115) scale(0.75)" stroke="#ebf1ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="726" y="129" text-anchor="start" fill="#ebf1ff" font-size="15" font-weight="700">Edit inputs</text>
+<rect x="832" y="104" width="88" height="40" rx="9" fill="#1d2a42" stroke="#40516e"/>
+<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h6" transform="translate(846 115) scale(0.75)" stroke="#ebf1ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="874" y="129" text-anchor="start" fill="#ebf1ff" font-size="15" font-weight="700">TXT</text>
+<rect x="932" y="104" width="152" height="40" rx="9" fill="#a8bdff" stroke="none"/>
+<path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5" transform="translate(946 115) scale(0.75)" stroke="#0c1d42" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="974" y="129" text-anchor="start" fill="#0c1d42" font-size="15" font-weight="700">Export PDF</text>
+<rect x="36" y="178" width="436" height="164" rx="16" fill="url(#cover)" stroke="none"/>
+<g clip-path="url(#curve)"><g transform="translate(-26 199) scale(1.02 .84)" fill="none" stroke="#82f1df" stroke-width=".85" opacity=".19"><path d="M0 110 C120 62 182 248 284 131 S420 74 530 48"/><path d="M0 114 C120 68 182 241 284 133 S420 71 530 53"/><path d="M0 118 C120 74 182 234 284 135 S420 68 530 58"/><path d="M0 122 C120 80 182 227 284 137 S420 65 530 63"/><path d="M0 126 C120 86 182 220 284 139 S420 62 530 68"/><path d="M0 130 C120 92 182 213 284 141 S420 59 530 73"/><path d="M0 134 C120 98 182 206 284 143 S420 56 530 78"/><path d="M0 138 C120 104 182 199 284 145 S420 53 530 83"/><path d="M0 142 C120 110 182 192 284 147 S420 50 530 88"/><path d="M0 146 C120 116 182 185 284 149 S420 47 530 93"/><path d="M0 150 C120 122 182 178 284 151 S420 44 530 98"/><path d="M0 154 C120 128 182 171 284 153 S420 41 530 103"/><path d="M0 158 C120 134 182 164 284 155 S420 38 530 108"/><path d="M0 162 C120 140 182 157 284 157 S420 35 530 113"/><path d="M0 166 C120 146 182 150 284 159 S420 32 530 118"/><path d="M0 170 C120 152 182 143 284 161 S420 29 530 123"/><path d="M0 174 C120 158 182 136 284 163 S420 26 530 128"/><path d="M0 178 C120 164 182 129 284 165 S420 23 530 133"/><path d="M0 182 C120 170 182 122 284 167 S420 20 530 138"/><path d="M0 186 C120 176 182 115 284 169 S420 17 530 143"/><path d="M0 190 C120 182 182 108 284 171 S420 14 530 148"/><path d="M0 194 C120 188 182 101 284 173 S420 11 530 153"/></g></g>
+<circle cx="124" cy="260" r="52" fill="none" stroke="white" stroke-opacity=".15" stroke-width="8"/>
+<circle cx="124" cy="260" r="52" fill="none" stroke="#6be3cd" stroke-width="8" stroke-linecap="round" stroke-dasharray="261.38 326.73" transform="rotate(-90 124 260)"/>
+<text x="124" y="271" text-anchor="middle" fill="white" font-size="32" font-weight="700">80%</text>
+<text x="209" y="239" text-anchor="start" fill="white" font-size="22" font-weight="700">Skill coverage</text>
+<text x="209" y="264" text-anchor="start" fill="#dbe6ff" font-size="16" font-weight="400">9 of 12 skills found</text>
+<text x="209" y="300" text-anchor="start" fill="#8ff3de" font-size="14" font-weight="700">How it’s scored</text>
+<path d="M4 12h16m-6-6 6 6-6 6" transform="translate(327 287) scale(0.6666666666666666)" stroke="#8ff3de" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="492" y="178" width="286" height="164" rx="16" fill="#151f32" stroke="#2b3952"/>
+<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 12h.01" transform="translate(515 201) scale(0.875)" stroke="#5dd8bc" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="546" y="218" text-anchor="start" fill="#ebf1ff" font-size="17" font-weight="700">Required skills</text>
+<text x="516" y="264" text-anchor="start" fill="#ebf1ff" font-size="35" font-weight="700">7</text>
+<text x="544" y="264" text-anchor="start" fill="#acbad2" font-size="21" font-weight="400">/ 8</text>
+<rect x="516" y="280" width="238" height="8" rx="4" fill="#303e57" stroke="none"/>
+<rect x="516" y="280" width="208.25" height="8" rx="4" fill="#5dd8bc" stroke="none"/>
+<text x="516" y="316" text-anchor="start" fill="#acbad2" font-size="14" font-weight="400">1 missing</text>
+<rect x="798" y="178" width="286" height="164" rx="16" fill="#151f32" stroke="#2b3952"/>
+<path d="M12 3l2.8 5.9 6.2.9-4.5 4.4 1 6.3-5.5-3-5.5 3 1-6.3L3 9.8l6.2-.9Z" transform="translate(821 201) scale(0.875)" stroke="#b3a0ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="852" y="218" text-anchor="start" fill="#ebf1ff" font-size="17" font-weight="700">Preferred skills</text>
+<text x="822" y="264" text-anchor="start" fill="#ebf1ff" font-size="35" font-weight="700">2</text>
+<text x="850" y="264" text-anchor="start" fill="#acbad2" font-size="21" font-weight="400">/ 4</text>
+<rect x="822" y="280" width="238" height="8" rx="4" fill="#303e57" stroke="none"/>
+<rect x="822" y="280" width="119" height="8" rx="4" fill="#b3a0ff" stroke="none"/>
+<text x="822" y="316" text-anchor="start" fill="#acbad2" font-size="14" font-weight="400">2 missing</text>
+<rect x="36" y="362" width="740" height="164" rx="16" fill="#151f32" stroke="#2b3952"/>
+<rect x="796" y="362" width="288" height="164" rx="16" fill="#151f32" stroke="#2b3952"/>
+<path d="M3 8l9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5" transform="translate(57 382) scale(0.75)" stroke="#a5b8ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="397" text-anchor="start" fill="#a5b8ff" font-size="15" font-weight="700">Skills</text>
+<path d="M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1" transform="translate(161 382) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="187" y="397" text-anchor="start" fill="#acbad2" font-size="15" font-weight="700">Job lines</text>
+<path d="M14 5l5 5M4 20l5-1L21 7l-4-4L5 15Z" transform="translate(290 382) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="397" text-anchor="start" fill="#acbad2" font-size="15" font-weight="700">Review</text>
+<path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 12h.01" transform="translate(407 382) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="433" y="397" text-anchor="start" fill="#acbad2" font-size="15" font-weight="700">Tracking (0)</text>
+<path d="M3 6h16l-4-4M21 18H5l4 4M19 6l-4 4M5 18l4-4" transform="translate(562 382) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="397" text-anchor="start" fill="#acbad2" font-size="15" font-weight="700">Compare</text>
+<rect x="36" y="418" width="740" height="1" rx="0" fill="#2b3952" stroke="none"/>
+<rect x="56" y="416" width="67" height="3" rx="1" fill="#a5b8ff" stroke="none"/>
+<rect x="55" y="431" width="72" height="31" rx="7" fill="#23355a" stroke="none"/>
+<text x="66" y="452" text-anchor="start" fill="#c3d2ff" font-size="14" font-weight="700">All  12</text>
+<text x="149" y="452" text-anchor="start" fill="#acbad2" font-size="14" font-weight="700">In context  7</text>
+<text x="277" y="452" text-anchor="start" fill="#acbad2" font-size="14" font-weight="700">Listed  2</text>
+<text x="382" y="452" text-anchor="start" fill="#acbad2" font-size="14" font-weight="700">Missing  3</text>
+<rect x="601" y="431" width="154" height="31" rx="8" fill="#10192a" stroke="#2b3952"/>
+<path d="M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0Zm-2 5 6 6" transform="translate(613 438) scale(0.6666666666666666)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="636" y="452" text-anchor="start" fill="#acbad2" font-size="14" font-weight="400">Find skill</text>
+<rect x="36" y="474" width="740" height="1" rx="0" fill="#2b3952" stroke="none"/>
+<text x="57" y="505" text-anchor="start" fill="#ebf1ff" font-size="15" font-weight="700">REST APIs</text>
+<rect x="193" y="485" width="114" height="28" rx="14" fill="#103b36" stroke="none"/>
+<path d="M4 12l5 5L20 6" transform="translate(201 491) scale(0.625)" stroke="#7be9c8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="220" y="504" text-anchor="start" fill="#7be9c8" font-size="14" font-weight="700">In context</text>
+<text x="329" y="505" text-anchor="start" fill="#acbad2" font-size="15" font-weight="400">Built REST APIs with Python and FastAPI…</text>
+<path d="M6 9l6 6 6-6" transform="translate(736 491) scale(0.75)" stroke="#acbad2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 21h6M8 17c0-4-3-4-3-8a7 7 0 1 1 14 0c0 4-3 4-3 8Z" transform="translate(819 381) scale(0.9166666666666666)" stroke="#a5b8ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="851" y="400" text-anchor="start" fill="#ebf1ff" font-size="20" font-weight="700">Next steps</text>
+<text x="821" y="440" text-anchor="start" fill="#ebf1ff" font-size="16" font-weight="700">Check required gaps</text>
+<rect x="820" y="459" width="139" height="34" rx="8" fill="#23355a" stroke="none"/>
+<text x="832" y="481" text-anchor="start" fill="#c3d2ff" font-size="15" font-weight="700">Kubernetes</text>
+<path d="M4 12h16m-6-6 6 6-6 6" transform="translate(931 468) scale(0.6666666666666666)" stroke="#c3d2ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0.5" y="0.5" width="1119" height="551" rx="18" fill="none" stroke="#2b3952"/>
+</g></svg>

@@ -2,13 +2,17 @@
 
 Compare a resume with a job description, check the evidence behind each match, and ask a local coach what to improve. The interface runs in your browser and the Python server listens on your computer.
 
-## Theme preview
+## Light and dark modes
 
-Matchlens starts in light mode. Select **Dark mode** in the header to switch. On small screens, use the moon or sun icon. Your browser remembers your choice when cookies are enabled. Switching themes keeps your report and chat open.
+Matchlens starts in light mode. Select **Dark mode** in the header to switch, then **Light mode** to switch back. On small screens, use the moon or sun icon. Your browser remembers your choice when cookies are enabled. Switching themes keeps your report and chat open.
 
 ### Light mode
 
 ![Light mode preview of the Backend Engineer report with 80% coverage and the moon button in the header](./theme-light.svg)
+
+### Dark mode
+
+![Dark mode preview of the same report with navy panels, mint accents and the sun button in the header](./theme-dark.svg)
 
 ## From a match to a learning plan
 
