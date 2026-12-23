@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Matchlens — Backend Engineer example</title>
+  <desc id="d">Seven of eight required skills and two of four preferred skills earn sixteen of twenty weighted points. The job asks for PostgreSQL and the resume uses Postgres.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.85"><stop stop-color="#121f40"/><stop offset="1" stop-color="#233f78"/></linearGradient>
+    <linearGradient id="card" x2="0.9" y2="1"><stop stop-color="#ffffff" stop-opacity=".11"/><stop offset="1" stop-color="#edf6ff" stop-opacity=".035"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r=".9" fill="#c3e0ff" opacity=".16"/></pattern>
+    <clipPath id="round"><rect width="1120" height="320" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)" font-family="Segoe UI, Arial, sans-serif" fill="#fff">
+    <rect width="1120" height="320" fill="url(#bg)"/>
+    <rect width="1120" height="320" fill="url(#dots)"/>
+    <path d="M-50 274Q140 192 333 300T760 294T1180 186" stroke="#8affdd" stroke-width="66" opacity=".045" fill="none"/>
+    <path d="M-50 241Q140 159 333 267T760 261T1180 153" stroke="#8affdd" opacity=".15" fill="none"/>
+    <g transform="translate(49 42)">
+      <path d="M0 24V1L13 15 26 1V24" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M7 19l6 6 13-14" stroke="#69e6d0" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <text x="41" y="23" font-size="30" letter-spacing="-1" font-weight="700">Matchlens</text>
+      <text x="0" y="83" font-size="14" letter-spacing="2.6" font-weight="600" fill="#8ef0d8">BACKEND ENGINEER   /   EXAMPLE</text>
+      <text y="122" font-size="24" font-weight="600">Optimize queries in PostgreSQL</text>
+      <path d="M4 141v18q0 9 9 9h12m-5-5 5 5-5 5" stroke="#74e3ce" fill="none" stroke-width="2"/>
+      <text x="38" y="173" font-size="19" fill="#dfeaff">“Optimized <tspan fill="#81f3d6" font-weight="700">Postgres</tspan> queries to cut median</text>
+      <text x="38" y="201" font-size="19" fill="#dfeaff">search latency from 420 ms to 180 ms.”</text>
+    </g>
+    <g transform="translate(610 42)">
+      <rect width="463" height="236" fill="url(#card)" stroke="#ffffff" stroke-opacity=".18" rx="18"/>
+      <circle cx="113" cy="117" r="72" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="11"/>
+      <circle cx="113" cy="117" r="72" fill="none" stroke="#70e4cd" stroke-width="11" stroke-linecap="round" stroke-dasharray="361.91 452.39" transform="rotate(-90 113 117)"/>
+      <text x="113" y="121" font-weight="700" text-anchor="middle" font-size="40" letter-spacing="-1">80%</text>
+      <text x="113" y="144" text-anchor="middle" font-size="14" fill="#d9e9ff">Skill coverage</text>
+      <g font-size="17" fill="#ecf1ff">
+        <text x="224" y="79">Required</text><text x="420" y="79" text-anchor="end" font-weight="700">7 / 8</text>
+        <text x="224" y="119">Preferred</text><text x="420" y="119" text-anchor="end" font-weight="700">2 / 4</text>
+        <path d="M224 141h196" stroke="#fff" stroke-opacity=".2"/>
+        <text x="224" y="177" fill="#8ef0d8">Points</text><text x="420" y="177" text-anchor="end" fill="#8ef0d8" font-weight="700">16 / 20</text>
+      </g>
+    </g>
+  </g>
+</svg>

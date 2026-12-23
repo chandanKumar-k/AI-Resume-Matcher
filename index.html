@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Matchlens · Resume matcher</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="wrap bar">
+      <div class="wordmark"><img src="/assets/mark.svg" width="37" height="37" alt="">Matchlens</div>
+      <div class="tools">
+        <span class="local"><i data-icon="shield"></i> Local processing</span>
+        <button class="quiet" data-do="help"><i data-icon="help"></i> How it works</button>
+        <button class="primary" data-do="new"><i data-icon="plus"></i> New analysis</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="loading">Preparing your example report…</div>
+  </main>
+  <footer class="wrap foot">
+    <span><i data-icon="lock"></i> Your documents stay on this computer.</span>
+    <button class="link" data-do="clear">Clear session</button>
+  </footer>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="inputs" autocomplete="off">
+      <div class="dialog-head">
+        <div><h2 id="editorTitle">New analysis</h2>
+          <p id="editorInfo">Add a resume and the description of the job you want.</p>
+        </div>
+        <button type="button" class="icon" data-do="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <section class="edit-grid">
+        <div class="field">
+          <label for="cv">Resume <span id="filename"></span></label>
+          <input type="file" id="file" accept=".pdf,.docx,.txt" hidden>
+          <button id="drop" type="button"><i data-icon="upload"></i><strong>Choose a file</strong> or drop it here
+            <small>PDF, DOCX or TXT · Up to 5 MB</small></button>
+          <textarea required maxlength="40000" id="cv" placeholder="Or paste your resume here. Check the extracted text before analyzing."></textarea>
+          <div id="cvCount" class="counter"></div>
+        </div>
+        <div class="field">
+          <label for="role">Job title <span>Optional</span></label>
+          <input type="text" id="role" maxlength="100" placeholder="e.g. Backend Engineer">
+          <label for="job">Job description</label>
+          <textarea required maxlength="40000" id="job" placeholder="Paste the full description, including required skills and nice-to-haves."></textarea>
+          <div id="jobCount" class="counter"></div>
+        </div>
+      </section>
+      <div class="extra">
+        <label for="extra">Additional skills to track <span>Optional</span></label>
+        <input id="extra" type="text" maxlength="1400" placeholder="Comma-separated, e.g. Celery, Qdrant, RabbitMQ">
+        <small>New terms count as required. Existing skills keep their priority.</small>
+      </div>
+      <div id="error" role="alert"></div>
+      <div class="dialog-foot">
+        <button type="button" data-do="sample" class="link">Load example</button>
+        <div class="tools">
+          <button type="button" data-do="close" class="secondary">Cancel</button>
+          <button type="submit" id="analyze" class="primary">Analyze resume</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="small" id="help" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle">How the report works</h2>
+      <button class="icon" data-do="close" aria-label="Close"><i data-icon="close"></i></button>
+    </div>
+    <div class="explain">
+      <h3>Weighted skill coverage</h3>
+      <p>Each required skill earns two points. A preferred skill earns one. The percentage is earned points divided by the points available, rounded to the nearest whole number.</p>
+      <div id="math" class="math"></div>
+      <h3>Evidence labels</h3>
+      <p><b>In context</b> means an action word and a skill appear together in a line of at least four words. <b>Listed</b> means we saw the term alone or without that context. Both earn the same points. <b>Missing</b> means we found no affirmative mention.</p>
+      <h3>Matching job lines</h3>
+      <p>A local TF-IDF model compares words, phrases and short sequences of characters. It favors lines with skills in common. A suggested line may cover only part of the requirement.</p>
+      <h3>What to double-check</h3>
+      <p>Review each excerpt. Unmarked skills default to required. Headings, alternatives and negations can be misread. Add overlooked terms using Edit inputs. Matchlens cannot verify work history or predict an employer’s decision.</p>
+      <p>Files are processed in memory by a Python server on your computer. The app has no hosted services or telemetry. Resetting clears the current session. Exported reports stay in your downloads.</p>
+    </div>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+# First term is the display name. Add aliases on the same line separated by |.
+# The matcher prefers the longest non-overlapping match.
+Python|Python3|Python 3
+C++|C++11|C++14|C++17|C++20|C++23|C++26
+C#|C sharp
+C
+Java
+Kotlin
+Swift
+Dart
+Go|Golang|Go language
+Rust
+Ruby
+PHP
+Scala
+R
+Bash
+Shell scripting|shell scripts
+PowerShell
+JavaScript|JS|ECMAScript|Java Script
+TypeScript|TS
+HTML|HTML5
+CSS|CSS3
+React|ReactJS|React.js
+React Native
+Vue|Vue.js|VueJS
+Next.js|NextJS
+Angular|AngularJS
+Svelte
+Node.js|NodeJS|Node JS
+Express|Express.js|ExpressJS
+Redux
+Tailwind CSS|Tailwind
+Bootstrap
+jQuery
+Figma
+Flutter
+Android
+iOS
+.NET|dotnet
+ASP.NET|ASP.NET Core
+Spring Boot|SpringBoot
+Spring
+FastAPI|Fast API
+Flask
+Django
+Laravel
+Rails|Ruby on Rails
+REST APIs|REST|RESTful|REST API|RESTful API|RESTful APIs
+GraphQL
+gRPC
+WebSockets|WebSocket
+OAuth|OAuth2|OAuth 2.0
+JWT|JSON Web Tokens
+Linux
+Unix
+Git
+GitHub
+GitLab
+GitHub Actions
+Bitbucket
+Jenkins
+CI/CD|CI CD|continuous integration|continuous delivery|continuous deployment
+Docker|Dockerfile
+Kubernetes|K8s
+Terraform
+Helm
+Ansible
+AWS|Amazon Web Services
+Azure|Microsoft Azure
+Google Cloud|GCP|Google Cloud Platform
+EC2
+S3
+AWS Lambda
+Serverless
+CloudFormation
+NGINX
+Prometheus
+Grafana
+Datadog
+OpenTelemetry
+Splunk
+SQL|Structured Query Language
+Database management|DBMS|database management systems
+NoSQL
+PostgreSQL|Postgres
+MySQL
+SQLite
+MongoDB|Mongo DB
+DynamoDB
+Cassandra
+Neo4j
+Oracle
+Redis
+Elasticsearch|Elastic Search
+Kafka|Apache Kafka
+RabbitMQ
+MQTT
+Supabase
+Firebase
+Spark|Apache Spark|PySpark
+Hadoop
+Airflow|Apache Airflow
+Snowflake
+BigQuery
+dbt
+ETL
+Data pipelines|data pipeline
+Data modeling|data modelling
+Data visualization|data visualisation
+Tableau
+Power BI|PowerBI
+Looker
+Excel|Microsoft Excel|MS Excel
+Pandas
+NumPy
+SciPy
+Matplotlib
+Seaborn
+scikit-learn|sklearn|scikit learn
+TensorFlow
+PyTorch
+Keras
+OpenCV
+XGBoost
+Machine learning|ML
+AI|artificial intelligence
+NLP|natural language processing
+Computer vision
+Deep learning
+LLMs|large language model|large language models|LLM
+RAG|retrieval augmented generation
+Generative AI|GenAI
+Transformers
+Hugging Face
+LangChain
+MLOps
+MLflow
+Streamlit
+Jupyter
+Statistics
+A/B testing|A/B tests
+Regression
+Data structures|data structure
+Algorithms|algorithm
+DSA
+Object-oriented programming|object oriented programming|OOP|OOPs
+System design
+Design patterns
+Microservices|microservice
+Distributed systems
+Operating systems
+Computer networks|networking
+Multithreading|multi-threading|multithreaded
+Concurrency
+Unit testing|unit tests|unit test
+Integration testing|integration tests
+Test automation|automated testing|automated tests
+pytest
+JUnit
+Jest
+Playwright
+Cypress
+Selenium
+Postman
+Debugging
+Code review|code reviews
+Agile
+Scrum
+Jira
+Product management
+Project management
+User research
+Prototyping
+UX|user experience
+UI|user interface
+SEO|search engine optimization
+Google Analytics
+Salesforce
+SAP
+Technical writing
+Communication|communication skills
+Leadership
+Teamwork|team work
+Problem solving|problem-solving
+Embedded systems
+IoT|internet of things
+Arduino
+ESP32
+TCP/IP
+Cybersecurity|cyber security
+Network security
+Wireshark
+MATLAB
+VHDL
+Verilog
+Solidity
+Blockchain
+LaTeX
+PowerPoint
+CSV
+JSON
+XML
+
