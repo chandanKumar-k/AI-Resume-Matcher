@@ -251,3 +251,90 @@ textarea:read-only,input:read-only{background:#f4f6fb;color:#566781}
 }
 @media(max-height:530px){#ideas,.privacy{display:none}.coachHead{padding-block:6px}}
 
+/* Display preference. The button names the theme it will switch to. */
+#themeToggle{
+  min-height:38px;min-width:118px;padding:0 12px;gap:8px;border-radius:20px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;
+}
+#themeToggle svg{color:var(--blue)}
+#themeToggle:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:740px){
+  #themeToggle{min-width:38px;padding:0;gap:0}
+  #themeToggle span{display:none}
+}
+@media(max-width:410px){
+  .bar .tools{gap:6px}
+  .bar .primary{padding:0 9px}
+  .bar .primary svg{display:none}
+}
+@media(max-width:350px){
+  .bar{gap:4px}
+  .bar .wordmark{font-size:16px;gap:4px}
+  .bar .wordmark img{width:26px;height:26px}
+  .bar .primary{padding:0 7px;font-size:12px}
+}
+
+/* Dark palette */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1220;--ink:#ebf1ff;--muted:#acbad2;--blue:#a5b8ff;
+  --line:#2b3952;--mint:#5dd8bc;--shadow:0 4px 14px #02061421;
+  --surface:#151f32;--raised:#1d2a42;--field:#10192a;
+  --stroke:#40516e;--soft:#23355a;--hover:#304775;
+  --body-text:#c7d3eb;--amber:#ffce80;--rose:#ffabba;
+}
+[data-theme="dark"] .appbar,
+[data-theme="dark"] :is(.panel,.metric,.reviewItem,.drafts details,dialog,.dialog-foot),
+[data-theme="dark"] #coachPane{background:var(--surface)}
+[data-theme="dark"] :is(.quiet,.proof,.detail,blockquote,.filters button,.coachHead button){color:var(--body-text)}
+[data-theme="dark"] :is(.local,.coachHead small,.ok){color:var(--mint)}
+[data-theme="dark"] .primary{background:#a8bdff;color:#0c1d42}
+[data-theme="dark"] .primary:hover{background:#c5d3ff}
+[data-theme="dark"] .secondary{background:var(--raised);border-color:var(--stroke)}
+[data-theme="dark"] :is(.secondary:hover,.icon:hover){background:var(--soft);color:var(--blue)}
+[data-theme="dark"] .quiet:hover{color:var(--blue)}
+[data-theme="dark"] #themeToggle svg{color:var(--amber)}
+[data-theme="dark"] :focus-visible{outline-color:#91d9ff}
+
+/* Report, evidence details and draft comparison */
+[data-theme="dark"] .preferred{--accent:#b3a0ff}
+[data-theme="dark"] .track{background:#303e57}
+[data-theme="dark"] :is(.num span,.skill-row summary>svg){color:var(--muted)}
+[data-theme="dark"] :is(.action-card h2 svg,.compare-box h3 svg){color:var(--blue)}
+[data-theme="dark"] .compare-box{background:linear-gradient(140deg,#192b4b,#1e2340)}
+[data-theme="dark"] :is(.intro,.row-head,.skill-row summary:hover,.skill-row[open]){background:var(--raised)}
+[data-theme="dark"] :is(.skill-row,.requirement){border-color:var(--line)}
+[data-theme="dark"] :is(.example,.filters button[aria-pressed=true],.filters button:hover,.tags button,.math),
+[data-theme="dark"] #ideas button{background:var(--soft);color:#c3d2ff;border-color:var(--stroke)}
+[data-theme="dark"] .tags button:hover,
+[data-theme="dark"] #ideas button:hover{background:var(--hover);color:var(--ink)}
+[data-theme="dark"] .supported{background:#103b36;color:#7be9c8}
+[data-theme="dark"] .listed{background:#45321b;color:var(--amber)}
+[data-theme="dark"] .attention{color:var(--amber)}
+[data-theme="dark"] .missing{background:#482438;color:var(--rose)}
+[data-theme="dark"] mark{background:#354e86;color:#f2f5ff}
+[data-theme="dark"] blockquote{border-color:#607ebf}
+[data-theme="dark"] .draft{background:#113734;color:#a8f0de;border-color:var(--mint)}
+
+/* Editor and help dialogs */
+[data-theme="dark"] dialog::backdrop{background:#030713bd}
+[data-theme="dark"] :is(input,textarea,.search){background:var(--field);color:var(--ink);border-color:var(--stroke)}
+[data-theme="dark"] :is(input,textarea)::placeholder{color:#96a7c4}
+[data-theme="dark"] :is(input,textarea):read-only{background:var(--raised);color:var(--muted)}
+[data-theme="dark"] .search:focus-within{border-color:var(--blue)}
+[data-theme="dark"] #drop{background:var(--raised);color:var(--body-text);border-color:#6382bc}
+[data-theme="dark"] #drop:hover,[data-theme="dark"] #drop.drag{background:var(--soft);border-color:var(--blue)}
+[data-theme="dark"] #error:not(:empty){background:#482438;color:var(--rose)}
+[data-theme="dark"] .notice{background:#dbe5ff;color:#102043}
+
+/* Coach conversation */
+[data-theme="dark"] #launchChat{background:linear-gradient(115deg,#253f81,#435dbf);box-shadow:0 0 0 1px #819eff80,0 8px 24px #02081780}
+[data-theme="dark"] #launchChat:hover{background:#405db8}
+[data-theme="dark"] #coachPane{border-color:var(--stroke);box-shadow:0 16px 60px #02071380}
+[data-theme="dark"] .session{background:var(--raised);color:var(--body-text)}
+[data-theme="dark"] #chatLog{background:var(--field)}
+[data-theme="dark"] .assistant .bubble{background:var(--raised)}
+[data-theme="dark"] .user .bubble{background:#354e97}
+[data-theme="dark"] #ideas{border-color:var(--line)}
+[data-theme="dark"] #chatForm{background:var(--field);border-color:var(--stroke)}
+[data-theme="dark"] #chatForm:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px var(--soft)}

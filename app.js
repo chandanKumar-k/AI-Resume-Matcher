@@ -1,6 +1,8 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const paths = {
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5",
+  moon: "M21 13A9 9 0 1 1 11 3a7.2 7.2 0 0 0 10 10Z",
   chat: "M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4ZM8 9h8M8 13h5",
   send: "M21 3 3 10l7 3 3 8zM10 13 21 3",
   shield: "M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8.5 12l2.3 2.3L16 9",
@@ -31,6 +33,32 @@ const names = {all:"All", supported:"In context", listed:"Listed", missing:"Miss
 const severity = {missing:0,listed:1,supported:2};
 let current, previous, demo, mode, uploadName, generation = 0, busy = false;
 let tab = "skills", filter = "all", search = "", toastTimer;
+
+// Matchlens uses a new port on each launch. A host cookie keeps only the color choice.
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  const toggle = $("themeToggle");
+  const next = dark ? "Light mode" : "Dark mode";
+  toggle.title = "Switch to " + next.toLowerCase();
+  toggle.setAttribute("aria-label", toggle.title);
+  toggle.innerHTML = icon(dark ? "sun" : "moon") + "<span>" + next + "</span>";
+}
+
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(theme);
+  try {
+    document.cookie = "matchlens_theme=" + theme + "; Path=/; Max-Age=31536000; SameSite=Strict";
+  } catch { /* Keep the active theme even if browser storage is blocked. */ }
+}
+
+function savedTheme() {
+  try {
+    return document.cookie.split(";").some(item => item.trim() === "matchlens_theme=dark") ? "dark" : "light";
+  } catch { return "light"; }
+}
+applyTheme(savedTheme());
 
 function notify(text) {
   $("notice").textContent = text;
@@ -322,6 +350,7 @@ document.addEventListener("click",e=>{
   if(!el || el.disabled)return;
   const action=el.dataset.do;
   switch(action){
+    case "theme": toggleTheme(); break;
     case "new": case "edit": case "revise": edit(action);break;
     case "close": el.closest("dialog").close();break;
     case "sample": if(demo)fill(demo);else $("error").textContent="Example unavailable.";break;
