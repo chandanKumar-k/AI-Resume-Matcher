@@ -1,0 +1,39 @@
+We are looking for a Software Development Engineer Intern to join our engineering team in Bengaluru. The candidate will work on scalable backend services, high-performance applications, algorithmic solutions and intelligent software systems.
+
+Responsibilities:
+
+- Design and develop efficient backend applications using C++ and Python.
+- Build and maintain REST APIs and database-driven applications.
+- Implement efficient algorithms to solve real-world engineering problems.
+- Optimize application performance, memory usage and execution time.
+- Develop automated tests and debugging tools to improve software reliability.
+- Collaborate with engineering teams using Git and GitHub.
+- Integrate machine learning techniques into software applications.
+
+Required Skills:
+
+- Currently pursuing a B.Tech in Computer Science or a related field.
+- Strong programming knowledge in C++ and Python.
+- Strong understanding of Data Structures and Algorithms.
+- Knowledge of Object-Oriented Programming.
+- Understanding of Operating Systems and Computer Networks.
+- Experience with SQL and relational databases.
+- Familiarity with Git and GitHub.
+- Strong analytical thinking and problem-solving skills.
+- Experience with backend development and REST APIs.
+
+Preferred Skills:
+
+- Experience with FastAPI or Flask.
+- Knowledge of Machine Learning and NLP.
+- Experience with multithreading and concurrency.
+- Familiarity with distributed systems and system design.
+- Experience with Docker and Linux.
+- Knowledge of PostgreSQL or MySQL.
+- Familiarity with AWS and cloud computing.
+- Experience with CI/CD and automated testing.
+- Participation in hackathons and technical competitions.
+
+Location: Bengaluru, India
+Experience: Fresher
+Employment Type: Internship with potential full-time conversion
