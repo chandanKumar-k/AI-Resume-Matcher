@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Ask Matchlens — Learning priorities</title>
+  <desc id="d">The coach recommends Kubernetes first because the role requires it. Extra tracking terms leave the score at 80%.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.85"><stop stop-color="#121f40"/><stop offset="1" stop-color="#233f78"/></linearGradient>
+    <linearGradient id="card" x2="0.9" y2="1"><stop stop-color="#ffffff" stop-opacity=".11"/><stop offset="1" stop-color="#edf6ff" stop-opacity=".035"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r=".9" fill="#c3e0ff" opacity=".16"/></pattern>
+    <clipPath id="round"><rect width="1120" height="320" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)" font-family="Segoe UI, Arial, sans-serif">
+    <rect width="1120" height="320" fill="#f1f5fd"/>
+    <rect width="416" height="320" fill="url(#bg)"/>
+    <rect width="416" height="320" fill="url(#dots)"/>
+    <g transform="translate(34 50)" fill="white">
+      <text font-size="15" letter-spacing="2" fill="#82ebd5" font-weight="700">OPTIONAL TRACKING</text>
+      <text y="54" font-size="32" font-weight="700">2 of 3 terms found</text>
+      <text y="102" font-size="19">Linux and TypeScript</text>
+      <text y="134" font-size="19" fill="#cfdefd">RabbitMQ is missing.</text>
+      <path d="M0 162h342" stroke="white" opacity=".25"/>
+      <text y="207" font-size="20" fill="#82ebd5" font-weight="600">Job coverage stays at 80%</text>
+    </g>
+    <g transform="translate(450 0)" fill="#192645">
+      <circle cx="7" cy="37" r="6" fill="#109879"/>
+      <text x="26" y="44" font-size="22" font-weight="700">Ask Matchlens</text>
+      <text x="633" y="43" text-anchor="end" font-size="16" fill="#526483">Guided mode</text>
+      <rect x="320" y="66" width="316" height="48" rx="16" fill="#293f80"/>
+      <text x="342" y="97" fill="white" font-size="18">What skills should I learn first?</text>
+      <rect y="131" width="637" height="158" rx="16" fill="white" stroke="#d8e0f2"/>
+      <text x="22" y="165" font-size="21" font-weight="700">I’d start with Kubernetes.</text>
+      <text x="22" y="196" font-size="18">It’s a required skill I couldn’t find explicitly.</text>
+      <text x="22" y="235" font-size="18" fill="#365075">Run a containerized API on a local kind or Minikube cluster.</text>
+      <text x="22" y="262" font-size="18" fill="#365075">Create a Deployment and Service, then test a rollout and rollback.</text>
+    </g>
+  </g>
+</svg>

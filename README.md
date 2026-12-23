@@ -2,9 +2,19 @@
 
 Compare a resume with a job description, check the evidence behind each match, and ask a local coach what to improve. The interface runs in your browser and the Python server listens on your computer.
 
+![Backend Engineer example showing a Postgres match, 80% job coverage and seven skills in context](./example.svg)
+
+## From a match to a learning plan
+
+In the fictional Backend Engineer example, Matchlens recognizes **Postgres** as **PostgreSQL** and shows the sentence behind the match. Seven required skills and two preferred skills earn 16 of 20 points.
+
+Add **Linux, TypeScript, RabbitMQ** in Tracking, then ask **“What skills should I learn first?”** The coach prioritizes Kubernetes because the job requires it. Missing RabbitMQ on your personal list leaves the job score unchanged.
+
+![Guided chat excerpt recommending a Kubernetes rollout exercise alongside the separate optional tracking results](./coach-example.svg)
+
 ## First run in VS Code on Windows
 
-1. Extract the ZIP into a new folder. In VS Code choose **File → Open Folder** and open the inner **Matchlens** folder. You should see `app.py` and `start.bat` in the Explorer.
+1. Clone this repository or extract the downloaded ZIP. In VS Code choose **File → Open Folder** and select the folder containing `app.py`. You should see `app.py` and `start.bat` in the Explorer.
 2. Open **Terminal → New Terminal**. Use PowerShell. You need 64-bit Python 3.12–3.14 with pip available as `python`. No Node.js, Git, Docker, API key or VS Code extension is required.
 3. Choose one command below. Leave the terminal open while you use the app. The first run needs internet to install Python packages into a private `.venv`.
 
