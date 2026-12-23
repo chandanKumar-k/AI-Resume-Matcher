@@ -86,7 +86,9 @@ class AnalysisTests(unittest.TestCase):
     def test_custom_skill_literal_and_deduplication(self):
         result = analyze("Skills: A+B, Qdrant, PostgreSQL", "Postgres", ["A+B", "Qdrant", "qdrant", "Postgres"])
         self.assertEqual(result["score"], 100)
-        self.assertEqual(len(result["skills"]), 3)
+        self.assertEqual(len(result["skills"]), 1)
+        self.assertEqual(len(result["tracking"]), 3)
+        self.assertEqual(result["possible"], 2)
 
     def test_revision(self):
         a = analyze("Docker", "Docker, Python")
